@@ -78,7 +78,7 @@ def stacked(parts):
     return "\n".join(out)
 
 
-result_bar = stacked([(2147, "neural", "Neural network wins"), (20, "draw", "Shared wins"), (833, "classic", "Classic wins")])
+result_bar = stacked([(2282, "neural", "Neural network wins"), (32, "draw", "Shared wins"), (686, "classic", "Classic wins")])
 
 # Each generation against the classic engine, 40 ms per move. Generation 0 is
 # the network trained on the classic engine's games.
@@ -93,7 +93,10 @@ gen_chart = hbars([
     ("Generation 7", [(174, 14, "know", "fine-tuned again, 3,000 games")]),
     ("Generation 8", [(183, 27, "know", "third run, 800 games")]),
     ("Generation 9", [(185, 28, "know", "800 games")]),
-    ("Generation 10", [(163, 14, "neural", "beat generation 7 by +38 ± 12, 3,000 games")]),
+    ("Generation 10", [(163, 14, "know", "beat generation 7 by +38 ± 12, 3,000 games")]),
+    ("Generation 11", [(197, 28, "know", "fourth run, 800 games")]),
+    ("Generation 12", [(206, 15, "neural", "beat generation 10 by +16 ± 12, 3,000 games")]),
+    ("Generation 13", [(221, 29, "know", "800 games, did not beat its parent")]),
 ], 0, 250)
 
 # Against cestpasphoto/alpha-zero-general's pretrained Azul net, in its own
@@ -131,7 +134,7 @@ html = f"""<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Neural vs Classic — Azul Engine</title>
-  <meta name="description" content="A neural network trained on 1.5 million self-play positions against a hand-tuned evaluation: 3,000 games, +163 Elo at equal time, and 81% of the points against an open-source AlphaZero.">
+  <meta name="description" content="A neural network trained on 1.5 million self-play positions against a hand-tuned evaluation: 3,000 games, +206 Elo at equal time, and 81% of the points against an open-source AlphaZero.">
   <meta name="theme-color" content="#0f131b">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Neural network vs classic: which Azul engine is stronger?">
@@ -173,9 +176,9 @@ html = f"""<!doctype html>
         or with a <strong>neural network</strong> that learned from 1.5 million positions the engine played against itself,
         then from its own games. We had them play each other 3,000 times, with the same thinking time.</p>
       <div class="stats">
-        <div class="stat"><span class="num">+163</span><span class="lbl">Elo at equal thinking time<br><small>± 14, 3,000 games</small></span></div>
-        <div class="stat"><span class="num">72%</span><span class="lbl">of the points won<br><small>2,147 wins, 833 losses</small></span></div>
-        <div class="stat"><span class="num">+9.1</span><span class="lbl">points per game<br><small>average final margin</small></span></div>
+        <div class="stat"><span class="num">+206</span><span class="lbl">Elo at equal thinking time<br><small>± 15, 3,000 games</small></span></div>
+        <div class="stat"><span class="num">77%</span><span class="lbl">of the points won<br><small>2,282 wins, 686 losses</small></span></div>
+        <div class="stat"><span class="num">+10.0</span><span class="lbl">points per game<br><small>average final margin</small></span></div>
         <div class="stat"><span class="num">3.1×</span><span class="lbl">faster search<br><small>than the network's first version</small></span></div>
       </div>
     </section>
@@ -185,9 +188,9 @@ html = f"""<!doctype html>
       <p>Every deal was played twice with the seats swapped, so neither side got the luckier tiles. 40 ms per move.</p>
       {result_bar}
       <ul class="legend">
-        <li><span class="sw neural"></span>Neural network won <b>2,147</b></li>
-        <li><span class="sw draw"></span>Shared <b>20</b></li>
-        <li><span class="sw classic"></span>Classic won <b>833</b></li>
+        <li><span class="sw neural"></span>Neural network won <b>2,282</b></li>
+        <li><span class="sw draw"></span>Shared <b>32</b></li>
+        <li><span class="sw classic"></span>Classic won <b>686</b></li>
       </ul>
     </section>
 
@@ -199,7 +202,7 @@ html = f"""<!doctype html>
 
     <section class="cmp-card">
       <h2>It taught itself</h2>
-      <p>The first network learned from games the classic engine played. Then the network played 10,000 games against itself, a new network learned from them, and it had to beat its parent to take over. One generation of self-play was worth +82 ± 13 Elo over its parent. Then it levelled off: the next three generations could not beat it. A second run broke the plateau by fine-tuning each network from its parent with a smaller step and 20,000 games per generation. Generation 7 beat generation 1 by +83 ± 13 over 3,000 games. A third run added three more small steps: generation 10 beat generation 7 by +38 ± 12 over 3,000 games and is the board's brain. Against the classic engine the gain has levelled off around +165; the newer networks fix mistakes the classic engine does not punish. Elo over the classic engine at 40 ms per move.</p>
+      <p>The first network learned from games the classic engine played. Then the network played 10,000 games against itself, a new network learned from them, and it had to beat its parent to take over. One generation of self-play was worth +82 ± 13 Elo over its parent. Then it levelled off: the next three generations could not beat it. A second run broke the plateau by fine-tuning each network from its parent with a smaller step and 20,000 games per generation. Generation 7 beat generation 1 by +83 ± 13 over 3,000 games. A third run added three more small steps: generation 10 beat generation 7 by +38 ± 12 over 3,000 games. A fourth run gave generation 12, which beat generation 10 by +16 ± 12 and is the board's brain. Against the classic engine the steps are noisier than head to head: +174, +163, then +206. Elo over the classic engine at 40 ms per move.</p>
       {gen_chart}
       <ul class="legend">
         <li><span class="sw neural"></span>The board's brain</li>
@@ -270,7 +273,9 @@ html = f"""<!doctype html>
       <table class="cmp-table">
         <thead><tr><th>Experiment</th><th>Games</th><th>Elo vs classic</th></tr></thead>
         <tbody>
-          <tr><td>Generation 10 (the board's brain), 40 ms per move</td><td>3,000</td><td>+163 ± 14</td></tr>
+          <tr><td>Generation 12 (the board's brain), 40 ms per move</td><td>3,000</td><td>+206 ± 15</td></tr>
+          <tr><td>Generation 12 against generation 10, 40 ms per move</td><td>3,000</td><td>+16 ± 12</td></tr>
+          <tr><td>Generation 10, 40 ms per move</td><td>3,000</td><td>+163 ± 14</td></tr>
           <tr><td>Generation 10 against generation 7, 40 ms per move</td><td>3,000</td><td>+38 ± 12</td></tr>
           <tr><td>Against AlphaZero at 100 / 800 simulations per move</td><td>200 / 200</td><td>+355 ± 75 / +258 ± 62</td></tr>
           <tr><td>Generation 7, 40 ms per move</td><td>3,000</td><td>+174 ± 14</td></tr>

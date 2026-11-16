@@ -155,10 +155,21 @@ A third fine-tuning run from generation 7:
 | **10** | +7 ± 24; **+38 ± 12 against generation 7** over 3000 games | **+163 ± 14** (3000 games) |
 
 Each step was within the noise of an 800-game check, but together they add up
-to a clear gain head to head. Against the classic engine the gain has levelled
-off: the newer networks fix mistakes the classic engine does not punish.
+to a clear gain head to head.
 
-Generation 10 ships inside the engine: [internal/nn/default-net.json](../internal/nn/default-net.json).
+A fourth run from generation 10:
+
+| Generation | vs its parent (800 games) | vs classic |
+|---|---|---|
+| 11 | +14 ± 24 | +197 ± 28 |
+| **12** | +17 ± 24; **+16 ± 12 against generation 10** over 3000 games | **+206 ± 15** (3000 games) |
+| 13 | −3 ± 24, not kept | +221 ± 29 |
+
+Against the classic engine the steps are noisier than head to head (+174,
++163, +206 for generations 7, 10 and 12): the head-to-head match is the
+measure that decides.
+
+Generation 12 ships inside the engine: [internal/nn/default-net.json](../internal/nn/default-net.json).
 
 ## Against an independent AlphaZero
 

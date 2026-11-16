@@ -9,8 +9,9 @@
 # Settings from the environment: EXPLORE (share of random moves in the games,
 # default 0.05), FINETUNE=1 (start each network from its parent's weights
 # instead of random ones), LR (training step size, default 1e-3, or 3e-4 when
-# fine-tuning) and PREV_DATA (the games the first generation trains on next to
-# its own, default ml/data.csv).
+# fine-tuning), PREV_DATA (the games the first generation trains on next to
+# its own, default ml/data.csv) and WORKERS (parallel games, default all CPUs;
+# set it lower on a shared machine).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 gens=${1:-4}
@@ -29,6 +30,7 @@ init=()
 lr=${LR:-1e-3}
 if [ -n "${FINETUNE:-}" ]; then lr=${LR:-3e-4}; fi
 prev_data=${PREV_DATA:-ml/data.csv}
+workers=${WORKERS:-$(nproc)}
 if [ "$first" -gt 1 ]; then prev_data=ml/data-gen$((first - 1)).csv; fi
 
 # elo pulls "+64,24" out of a selfplay summary.
@@ -37,11 +39,11 @@ elo() { sed -nE 's/^final: .*elo ([+-]?[0-9]+) ±([0-9]+).*/\1,\2/p'; }
 for ((g = first; g < first + gens; g++)); do
   echo "== generation $g (parent $parent)"
   data=ml/data-gen$g.csv
-  "$azul" gendata -games "$games" -net "$parent" -explore "$explore" -seed $((2000000 + g * 100000)) -out "$data"
+  "$azul" gendata -workers "$workers" -games "$games" -net "$parent" -explore "$explore" -seed $((2000000 + g * 100000)) -out "$data"
   if [ -n "${FINETUNE:-}" ]; then init=(-init "$parent"); fi
   "$azul" train -data "$prev_data,$data" -h1 64 -h2 16 -lr "$lr" "${init[@]}" -out "ml/net-gen$g.json" | tail -2
-  vp=$("$azul" selfplay -a-net "ml/net-gen$g.json" -b-net "$parent" -pairs 400 -time 40ms -seed $((5000000 + g * 1000)) | elo)
-  vc=$("$azul" selfplay -a-net "ml/net-gen$g.json" -b default -pairs 400 -time 40ms -seed $((6000000 + g * 1000)) | elo)
+  vp=$("$azul" selfplay -workers "$workers" -a-net "ml/net-gen$g.json" -b-net "$parent" -pairs 400 -time 40ms -seed $((5000000 + g * 1000)) | elo)
+  vc=$("$azul" selfplay -workers "$workers" -a-net "ml/net-gen$g.json" -b default -pairs 400 -time 40ms -seed $((6000000 + g * 1000)) | elo)
   kept=no
   if (( ${vp%%,*} > 0 )); then kept=yes; fi
   echo "$g,$parent,$vp,$vc,$kept" | tee -a "$log"
