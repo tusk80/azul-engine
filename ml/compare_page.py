@@ -95,7 +95,7 @@ gen_chart = hbars([
     ("Generation 9", [(185, 28, "know", "800 games")]),
     ("Generation 10", [(163, 14, "know", "beat generation 7 by +38 ± 12, 3,000 games")]),
     ("Generation 11", [(197, 28, "know", "fourth run, 800 games")]),
-    ("Generation 12", [(206, 15, "neural", "beat generation 10 by +16 ± 12, 3,000 games")]),
+    ("Generation 12", [(206, 15, "neural", "beat generation 10 by +16 ± 12, 3,000 games, faster server")]),
     ("Generation 13", [(221, 29, "know", "800 games, did not beat its parent")]),
 ], 0, 250)
 
@@ -202,7 +202,7 @@ html = f"""<!doctype html>
 
     <section class="cmp-card">
       <h2>It taught itself</h2>
-      <p>The first network learned from games the classic engine played. Then the network played 10,000 games against itself, a new network learned from them, and it had to beat its parent to take over. One generation of self-play was worth +82 ± 13 Elo over its parent. Then it levelled off: the next three generations could not beat it. A second run broke the plateau by fine-tuning each network from its parent with a smaller step and 20,000 games per generation. Generation 7 beat generation 1 by +83 ± 13 over 3,000 games. A third run added three more small steps: generation 10 beat generation 7 by +38 ± 12 over 3,000 games. A fourth run gave generation 12, which beat generation 10 by +16 ± 12 and is the board's brain. Against the classic engine the steps are noisier than head to head: +174, +163, then +206. Elo over the classic engine at 40 ms per move.</p>
+      <p>The first network learned from games the classic engine played. Then the network played 10,000 games against itself, a new network learned from them, and it had to beat its parent to take over. One generation of self-play was worth +82 ± 13 Elo over its parent. Then it levelled off: the next three generations could not beat it. A second run broke the plateau by fine-tuning each network from its parent with a smaller step and 20,000 games per generation. Generation 7 beat generation 1 by +83 ± 13 over 3,000 games. A third run added three more small steps: generation 10 beat generation 7 by +38 ± 12 over 3,000 games. A fourth run gave generation 12, which beat generation 10 by +16 ± 12 and is the board's brain. Against the classic engine, generation 12 scores +206 ± 15. On the same machine and deals generation 10 scores +188 ± 14, which matches the +16 head to head. The earlier bars were measured on a slower 4-core server, where 40 ms reaches fewer positions, so only numbers from the same machine compare. Elo over the classic engine at 40 ms per move.</p>
       {gen_chart}
       <ul class="legend">
         <li><span class="sw neural"></span>The board's brain</li>
@@ -275,7 +275,8 @@ html = f"""<!doctype html>
         <tbody>
           <tr><td>Generation 12 (the board's brain), 40 ms per move</td><td>3,000</td><td>+206 ± 15</td></tr>
           <tr><td>Generation 12 against generation 10, 40 ms per move</td><td>3,000</td><td>+16 ± 12</td></tr>
-          <tr><td>Generation 10, 40 ms per move</td><td>3,000</td><td>+163 ± 14</td></tr>
+          <tr><td>Generation 10, same machine and deals as generation 12</td><td>3,000</td><td>+188 ± 14</td></tr>
+          <tr><td>Generation 10, 40 ms per move, slower server</td><td>3,000</td><td>+163 ± 14</td></tr>
           <tr><td>Generation 10 against generation 7, 40 ms per move</td><td>3,000</td><td>+38 ± 12</td></tr>
           <tr><td>Against AlphaZero at 100 / 800 simulations per move</td><td>200 / 200</td><td>+355 ± 75 / +258 ± 62</td></tr>
           <tr><td>Generation 7, 40 ms per move</td><td>3,000</td><td>+174 ± 14</td></tr>

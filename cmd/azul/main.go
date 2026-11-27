@@ -630,6 +630,7 @@ func cmdPuzzles(args []string) error {
 	out := fs.String("out", "puzzles.json", "output file")
 	netPath := fs.String("net", "default", `network that judges the positions ("default" = built in; empty = classic eval)`)
 	rate := fs.Bool("rate", false, "only (re)rate the puzzles already in -out")
+	recheck := fs.Bool("recheck", false, "re-judge the puzzles already in -out with -net; drop those that no longer hold")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -639,6 +640,9 @@ func cmdPuzzles(args []string) error {
 	net, err := loadNet(*netPath)
 	if err != nil {
 		return err
+	}
+	if *recheck {
+		return recheckPuzzles(*out, net, *check, *workers)
 	}
 	start := time.Now()
 	found := make([][]puzzle.Puzzle, *games)
@@ -676,6 +680,54 @@ func cmdPuzzles(args []string) error {
 	}
 	fmt.Printf("%d puzzles from %d games in %s -> %s\n", len(all), *games, time.Since(start).Round(time.Second), *out)
 	return nil
+}
+
+// recheckPuzzles searches every puzzle again with net and keeps the ones
+// that still pass with the same answer, with their numbers updated.
+func recheckPuzzles(path string, net *nn.Net, check uint64, workers int) error {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	var all []puzzle.Puzzle
+	if err := json.Unmarshal(data, &all); err != nil {
+		return err
+	}
+	kept := make([]*puzzle.Puzzle, len(all))
+	next := make(chan int)
+	var wg sync.WaitGroup
+	for range workers {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			eng := search.New(64)
+			if net != nil {
+				eng.Eval = net.Evaluator().Evaluate
+			}
+			for i := range next {
+				eng.Clear()
+				if q, ok := puzzle.Find(eng, &all[i].State, check); ok && q.Best == all[i].Best {
+					kept[i] = &q
+				}
+			}
+		}()
+	}
+	for i := range all {
+		next <- i
+	}
+	close(next)
+	wg.Wait()
+	var out []puzzle.Puzzle
+	for _, q := range kept {
+		if q != nil {
+			out = append(out, *q)
+		}
+	}
+	if data, err = json.Marshal(out); err != nil {
+		return err
+	}
+	fmt.Printf("%d of %d puzzles still hold -> %s\n", len(out), len(all), path)
+	return os.WriteFile(path, data, 0o644)
 }
 
 func ratePuzzles(path string) error {

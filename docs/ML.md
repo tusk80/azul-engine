@@ -165,9 +165,13 @@ A fourth run from generation 10:
 | **12** | +17 ± 24; **+16 ± 12 against generation 10** over 3000 games | **+206 ± 15** (3000 games) |
 | 13 | −3 ± 24, not kept | +221 ± 29 |
 
-Against the classic engine the steps are noisier than head to head (+174,
-+163, +206 for generations 7, 10 and 12): the head-to-head match is the
-measure that decides.
+Elo against the classic engine depends on the machine. Generation 10 scored
++163 ± 14 on the 4-core server the earlier runs used and +188 ± 14 on the
+8-core server where generation 12 scored +206 ± 15, with the same deals: at a
+fixed 40 ms a faster machine searches more positions, and the network gains
+more from that than the classic evaluation. The +18 on the same machine
+matches the +16 ± 12 head to head. Only compare numbers from the same machine;
+the head-to-head match is the measure that decides.
 
 Generation 12 ships inside the engine: [internal/nn/default-net.json](../internal/nn/default-net.json).
 

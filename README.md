@@ -17,7 +17,7 @@ it learned from**. Then it played itself and got stronger again.
 |---|---|
 | Equal thinking time, 40 ms per move | **+206 ± 15 Elo** (77% of points, 3,000 games) |
 | Self-play, against the first network it improved on | **+83 ± 13**, then **+38 ± 12** and **+16 ± 12** more (3,000 games each) |
-| Against an open-source AlphaZero, 800 simulations per move | **+258 ± 62 Elo** (81.5% of points, 200 games, the AlphaZero thinking longer) |
+| Against an open-source AlphaZero, 800 simulations per move | **+258 ± 62 Elo** (81.5% of points, 200 games, generation 7, the AlphaZero thinking longer) |
 | Equal positions searched | **+141 ± 13 Elo** (3,000 games, 128 × 32 network) |
 
 ![The analysis board with the neural network's top three moves](docs/screenshot.png)

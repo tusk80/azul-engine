@@ -66,9 +66,9 @@
 <p>A likely reason, not yet tested: Azul rounds are short and every round ends with a fixed scoring step. An alpha-beta search can solve most of a round exactly, which is what this engine does, and then the network only has to judge the position at the round's end. Monte Carlo tree search samples instead of solving, and in a game decided by a few points, exact tactics within the round count.</p>
 
 <h2>Meanwhile, a third self-play run</h2>
-<p>The <a href="06-breaking-the-plateau.html">fine-tuning loop</a> ran three more generations. Each beat its parent by a margin inside the noise of an 800-game check (+12, +18, +7), but over 3,000 games generation 10 beat generation 7 by <b>+38 ± 12</b>, and it is now the board's brain. Against the classic engine it scored +163 ± 14, level with generation 7's +174 ± 14: the newer networks fix mistakes the classic engine does not punish, so that measure has stopped showing the gains. Another reason an outside opponent matters. (The AlphaZero matches used generation 7.)</p>
+<p>The <a href="06-breaking-the-plateau.html">fine-tuning loop</a> ran three more generations. Each beat its parent by a margin inside the noise of an 800-game check (+12, +18, +7), but over 3,000 games generation 10 beat generation 7 by <b>+38 ± 12</b>, and it is now the board's brain. Against the classic engine it scored +163 ± 14, level with generation 7's +174 ± 14: the newer networks fix mistakes the classic engine does not punish, so that measure has stopped showing the gains. Another reason an outside opponent matters. (Update: part of this was the machine. On a faster server the classic measure tracks the head-to-head gains again; see <a href="08-puzzles-and-a-lesson.html">the next post</a>.) (The AlphaZero matches used generation 7.)</p>
     </article>
-    <nav class="post-nav"><a href="06-breaking-the-plateau.html">← Breaking the plateau, and a trick that did not transfer</a><span></span></nav>
+    <nav class="post-nav"><a href="06-breaking-the-plateau.html">← Breaking the plateau, and a trick that did not transfer</a><a href="08-puzzles-and-a-lesson.html">Puzzles from self-play, and a measurement lesson →</a></nav>
   </main>
   <footer class="foot">
     <span>Unofficial fan project, not affiliated with the publishers of Azul.</span>

@@ -91,7 +91,7 @@
         <span class="kicker">New: a neural network brain</span>
         <div>
           <h3>The engine taught a neural network, and the network beat it.</h3>
-          <p>It learned from 1.5 million positions the engine played against itself, then improved by playing itself. It took 77% of the points in 3,000 games against the hand-tuned engine at equal thinking time, and 81% against an open-source AlphaZero that thought longer.</p>
+          <p>It learned from 1.5 million positions the engine played against itself, then improved by playing itself. It took 77% of the points in 3,000 games against the hand-tuned engine at equal thinking time, An earlier generation took 81% against an open-source AlphaZero that thought longer.</p>
         </div>
         <span class="go">See the results</span>
         <span class="race" aria-hidden="true"><i class="n"></i><i class="d"></i><i class="c"></i></span>
@@ -101,6 +101,11 @@
       <section class="devlog" aria-label="Dev log">
         <div class="devlog-head"><h2>From the dev log</h2><a class="btn" href="blog.html">All posts</a></div>
         <div class="devlog-grid">
+        <a class="post-card" href="blog/08-puzzles-and-a-lesson.html">
+          <span class="post-meta"><time datetime="2026-11-27">27 November 2026</time><span class="tag">Product</span></span>
+          <h3>Puzzles from self-play, and a measurement lesson</h3>
+          <p>The engine now mines its own games for puzzles, rated by difficulty. Re-judging them with a stronger network removed a fifth. And a +43 Elo jump turned out to be mostly a faster server.</p>
+        </a>
         <a class="post-card" href="blog/07-against-alphazero.html">
           <span class="post-meta"><time datetime="2026-11-10">10 November 2026</time><span class="tag">Benchmark</span></span>
           <h3>Against an independent AlphaZero</h3>
@@ -110,11 +115,6 @@
           <span class="post-meta"><time datetime="2026-10-27">27 October 2026</time><span class="tag">Machine learning</span></span>
           <h3>Breaking the plateau, and a trick that did not transfer</h3>
           <p>Fine-tuning each network from its parent got self-play moving again: +83 Elo over the old brain, +174 over the hand-tuned engine. MTD(f), the biggest search gain in a recent thesis on Azul, measured zero here.</p>
-        </a>
-        <a class="post-card" href="blog/05-what-it-sees.html">
-          <span class="post-meta"><time datetime="2026-10-27">27 October 2026</time><span class="tag">Machine learning</span></span>
-          <h3>What the network looks at</h3>
-          <p>Error by stage of the game and permutation importance on 105,000 positions it never trained on. It leans on the scored-now board and nearly ignores the tiles on the table.</p>
         </a>
         </div>
       </section>
